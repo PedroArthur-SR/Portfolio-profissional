@@ -2,11 +2,10 @@ import { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import links from '../data/contatos';
 
-const SERVICE_ID = 'service_tc2etso';
-const TEMPLATE_ID = 'template_kgn4muk';
-const PUBLIC_KEY = '1yw1yeVwQhqYc_hC4';
-
-const EMAIL_DESTINO = 'pedroarthursena95@gmail.com';
+const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+console.log('Public Key:', JSON.stringify(PUBLIC_KEY));
 
 function validar(form, t) {
   const erros = {};
@@ -60,7 +59,7 @@ function Contato({ t }) {
         setForm({ nome: '', email: '', mensagem: '' });
       })
       .catch((erro) => {
-        console.error('Falha no envio:', erro);
+        console.error('Falha no envio:', erro.status, erro.text);
         alert(t.contato.erroEnvio);
       });
   }
