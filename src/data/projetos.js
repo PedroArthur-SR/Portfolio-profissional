@@ -24,7 +24,7 @@ const projetos = [
     periodo: '2026',
     nome: 'Music Journal',
     tecnologias: ['HTML', 'CSS', 'JavaScript'],
-    github: 'https://github.com/PedroArthur-SR/COLE-O-REPOSITORIO-DO-MUSIC-JOURNAL',
+    github: 'https://github.com/PedroArthur-SR/Music-Journal.git',
     imagem: telaMusic,
   },
 ]
